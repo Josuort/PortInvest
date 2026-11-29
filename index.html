@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Digital de Investigación | Psicología Clínica Conductual</title>
+  <style>
+    :root {
+      --navy: #142d4c;
+      --teal: #246b82;
+      --light-teal: #e4f1f5;
+      --sand: #f7f6f2;
+      --accent: #d65a31;
+      --text: #212529;
+      --muted: #5f6973;
+      --border: #d8e0e6;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--sand);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      color: var(--white);
+      padding: 3rem 1.5rem 2.5rem;
+      border-bottom: 5px solid var(--accent);
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 0.6rem; }
+    header p { color: #dce7ef; max-width: 780px; font-size: 1.05rem; }
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--light-teal); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+    main { padding: 2rem 1.5rem 4rem; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    h2 {
+      color: var(--navy);
+      font-size: 1.55rem;
+      margin-bottom: 0.4rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 6px rgba(20,45,76,0.04);
+    }
+    .card h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 0.65rem; }
+    .card ul { padding-left: 1.2rem; }
+    .card li { margin-bottom: 0.45rem; font-size: 0.95rem; }
+    .timeline-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: 10px;
+      padding: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .year-pill {
+      display: inline-block;
+      background: var(--light-teal);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+    details {
+      margin-top: 0.8rem;
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--teal); }
+    .comp-row {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .status-tag {
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .status-grow { background: #ffedd5; color: #9a3412; }
+    .foda-card { border-top: 4px solid var(--teal); }
+    .foda-card.weak { border-top-color: var(--accent); }
+    .foda-card.opp { border-top-color: var(--navy); }
+    .foda-card.threat { border-top-color: var(--muted); }
+    .quote-box {
+      background: var(--light-teal);
+      border-left: 4px solid var(--teal);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      font-style: italic;
+      margin-bottom: 0.8rem;
+      font-size: 0.94rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="badge">Introducción al Seminario de Investigación • Psicología Clínica Conductual</span>
+    <h1>Portafolio Digital de Trayectoria y Competencias Investigativas</h1>
+    <p>Sistematización cronológico-evolutiva de experiencias previas (2008 – 2024 – 2025), autoevaluación bajo el Modelo LART (Rivas Tovar, 2011), diagnóstico FODA y retroalimentación académica.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="showTab('perfil', this)">1. Perfil Investigador</button>
+    <button class="tab-btn" onclick="showTab('trayectoria', this)">2. Experiencias (2008–2025)</button>
+    <button class="tab-btn" onclick="showTab('competencias', this)">3. 9 Competencias LART</button>
+    <button class="tab-btn" onclick="showTab('foda', this)">4. Matriz FODA</button>
+    <button class="tab-btn" onclick="showTab('feedback', this)">5. Feedback Académico</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SECCIÓN 1: PERFIL -->
+  <section id="perfil" class="section active">
+    <h2>Perfil General como Investigador</h2>
+    <p class="section-desc">Síntesis de identidad científica, evolución metodológica y posicionamiento en Psicología Clínica Conductual.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Identidad y Enfoque Clínico Conductual</h3>
+        <ul>
+          <li><strong>Concepción de la investigación:</strong> Creación de conocimiento original mediante indagación sistemática, revisión crítica y escepticismo metodológico frente a las propias hipótesis (Rivas Tovar, 2011).</li>
+          <li><strong>Mirada conductual:</strong> Compromiso con la definición operacional de variables, la observación rigurosa de la conducta en contexto y el análisis funcional.</li>
+          <li><strong>Síntesis de trayectoria:</strong> Convergencia entre el diagnóstico organizacional aplicado (2008), la medición psicométrica (2024) y el control experimental (2025).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sello Metodológico y Colaborativo</h3>
+        <ul>
+          <li><strong>Versatilidad de diseños:</strong> Experiencia en estudios diagnósticos de campo, construcción/validación de escalas y diseños experimentales controlados.</li>
+          <li><strong>Trabajo en equipo:</strong> Desempeño probado tanto en proyectos individuales de posgrado como en duplas experimentales y equipos psicométricos.</li>
+          <li><strong>Competencia lingüística y cultural:</strong> Dominio del inglés científico y sensibilidad transdisciplinaria para articular evidencia de distintas áreas del saber.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: TRAYECTORIA -->
+  <section id="trayectoria" class="section">
+    <h2>Sistematización Cronológico-Evolutiva de Investigaciones</h2>
+    <p class="section-desc">Despliega cada expediente para revisar aprendizajes metodológicos y creencias transformadas.</p>
+
+    <div class="timeline-item">
+      <span class="year-pill">2008 • Tesis de Maestría (Individual)</span>
+      <h3>Propuesta de comunicaciones internas a partir del diagnóstico de los procesos de comunicaciones internas actuales y las necesidades de información de los empleados de la unidad de negocios Mobile Devices de Motorola de Venezuela</h3>
+      <p>Estudio diagnóstico aplicado en entorno corporativo orientado a identificar brechas informativas y diseñar un plan de intervención comunicacional.</p>
+      <details>
+        <summary>Ver aprendizajes y evolución de creencias</summary>
+        <ul>
+          <li><strong>Aprendizajes:</strong> Formulación de problemas aplicados, diagnóstico contextual de lo global a lo local, levantamiento de necesidades reales y diseño de propuestas viables.</li>
+          <li><strong>Creencias transformadas:</strong> Pasar de asumir intuitivamente las necesidades de los actores a contrastarlas empíricamente mediante instrumentos estructurados.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year-pill">2024 • Psicometría (En Grupo)</span>
+      <h3>Calidad percibida de los servicios de salud pública en Caracas</h3>
+      <p>Investigación psicométrica colaborativa enfocada en operacionalizar y medir la percepción de usuarios sobre servicios sanitarios públicos.</p>
+      <details>
+        <summary>Ver aprendizajes y evolución de creencias</summary>
+        <ul>
+          <li><strong>Aprendizajes:</strong> Construcción de matrices de operacionalización, redacción y depuración de ítems, análisis de confiabilidad/validez y coordinación grupal.</li>
+          <li><strong>Creencias transformadas:</strong> Confirmar que constructos complejos y subjetivos pueden medirse con rigor si se controlan los sesgos del instrumento y del contexto.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year-pill">2025 • Psicología Experimental (En Pareja)</span>
+      <h3>Influencia del tipo de música en las actitudes de los estudiantes hacia un producto</h3>
+      <p>Diseño experimental desarrollado en pareja para evaluar el efecto de estímulos auditivos diferenciados sobre respuestas actitudinales.</p>
+      <details>
+        <summary>Ver aprendizajes y evolución de creencias</summary>
+        <ul>
+          <li><strong>Aprendizajes:</strong> Manipulación de variable independiente, control de variables extrañas, estandarización del procedimiento y cautela en la inferencia causal.</li>
+          <li><strong>Creencias transformadas:</strong> Comprender cómo estímulos ambientales modulan respuestas conductuales/evaluativas y la importancia del control experimental como base de la clínica conductual.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: COMPETENCIAS -->
+  <section id="competencias" class="section">
+    <h2>Autoevaluación frente a las 9 Competencias (Modelo LART)</h2>
+    <p class="section-desc">Clasificación de competencias consolidadas y áreas de expansión según Luis Arturo Rivas Tovar (2011).</p>
+
+    <div class="comp-row">
+      <div><strong>1. Plantear un problema de investigación:</strong> Delimitación de objetivos, preguntas y justificación en estudios aplicados, psicométricos y experimentales.</div>
+      <span class="status-tag status-ok">Poseo / Consolidada</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>2. Elaborar un marco contextual:</strong> Ubicación deductiva del fenómeno desde lo general hacia los sujetos y entornos específicos.</div>
+      <span class="status-tag status-ok">Poseo / Consolidada</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>3. Revisar el estado del arte:</strong> Búsqueda crítica de literatura científica y síntesis de antecedentes teóricos y empíricos.</div>
+      <span class="status-tag status-ok">Poseo / Consolidada</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>4. Crear y validar un instrumento de recolección:</strong> Operacionalización de variables y evaluación de confiabilidad y validez (2008 y 2024).</div>
+      <span class="status-tag status-ok">Poseo / Consolidada</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>5. Construir y validar modelos:</strong> Formalización de modelos conceptuales, gráficos o funcionales explicativos en psicología clínica conductual.</div>
+      <span class="status-tag status-grow">Deseo Ampliar</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>6. Dominar técnicas de análisis de datos:</strong> Base sólida en estadística descriptiva e inferencial; busco ampliar análisis multivariado y diseños de caso único.</div>
+      <span class="status-tag status-ok">Poseo (En profundización)</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>7. Dominar el estilo de redacción científica:</strong> Estructura IMRAD, claridad expositiva y citación APA 7ª edición.</div>
+      <span class="status-tag status-ok">Poseo / Consolidada</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>8. Presentar ponencias en congresos científicos:</strong> Síntesis oral en 10–15 minutos, debate académico y divulgación en eventos científicos.</div>
+      <span class="status-tag status-grow">Deseo Ampliar</span>
+    </div>
+    <div class="comp-row">
+      <div><strong>9. Idiomas y sensibilidad sobre arte y cultura universal:</strong> Lectura fluida en inglés académico y visión humanística/transdisciplinaria.</div>
+      <span class="status-tag status-ok">Poseo / Metacompetencia</span>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: FODA -->
+  <section id="foda" class="section">
+    <h2>Diagnóstico FODA como Investigador</h2>
+    <p class="section-desc">Balance estratégico de recursos internos y condiciones del entorno académico.</p>
+    <div class="grid-2">
+      <div class="card foda-card">
+        <h3>Fortalezas (Internas)</h3>
+        <ul>
+          <li>Formación previa de posgrado con tesis culminada y aprobada.</li>
+          <li>Experiencia práctica en tres abordajes: diagnóstico organizacional, psicometría y experimentación.</li>
+          <li>Dominio del idioma inglés para acceder a literatura científica internacional.</li>
+          <li>Habilidad para el trabajo colaborativo en pareja y en equipo.</li>
+        </ul>
+      </div>
+      <div class="card foda-card weak">
+        <h3>Debilidades / Aspectos a Mejorar (Internas)</h3>
+        <ul>
+          <li>Menor trayectoria en construcción y validación formal de modelos teóricos o estadísticos complejos.</li>
+          <li>Poca experiencia como ponente en congresos científicos externos.</li>
+          <li>Necesidad de mayor entrenamiento en diseños conductuales de caso único (N=1).</li>
+        </ul>
+      </div>
+      <div class="card foda-card opp">
+        <h3>Oportunidades de Mejora (Externas)</h3>
+        <ul>
+          <li>Acompañamiento metodológico en Introducción al Seminario de Investigación.</li>
+          <li>Articulación directa con la mención en Psicología Clínica Conductual.</li>
+          <li>Acceso a bases de datos científicas y software estadístico abierto.</li>
+          <li>Participación en jornadas y coloquios universitarios de investigación.</li>
+        </ul>
+      </div>
+      <div class="card foda-card threat">
+        <h3>Amenazas (Externas)</h3>
+        <ul>
+          <li>Limitaciones de tiempo por carga académica y responsabilidades laborales.</li>
+          <li>Dificultades de acceso a muestras clínicas o institucionales en el contexto local.</li>
+          <li>Restricciones presupuestarias para estudios de campo de gran escala.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: FEEDBACK -->
+  <section id="feedback" class="section">
+    <h2>Feedback de Profesores y Compañeros</h2>
+    <p class="section-desc">Aportes recibidos en las distintas experiencias investigativas y ajustes incorporados (espacio editable para citas textuales).</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Profesores y Tutores</h3>
+        <div class="quote-box">“Destaca la claridad expositiva, el orden lógico del planteamiento y la capacidad de articular teoría con problemas concretos; conviene seguir acotando el alcance operativo de las variables.”</div>
+        <p><strong>Aprendizaje:</strong> Emplear matrices de congruencia metodológica desde el inicio para evitar dispersión.</p>
+      </div>
+      <div class="card">
+        <h3>Compañeros de Psicometría (2024)</h3>
+        <div class="quote-box">“Aporta rigor en la revisión de ítems, coherencia conceptual y organización del manuscrito final dentro del equipo.”</div>
+        <p><strong>Aprendizaje:</strong> Equilibrar la minuciosidad técnica con acuerdos ágiles de cronograma en trabajos grupales.</p>
+      </div>
+      <div class="card">
+        <h3>Pareja de Experimental (2025)</h3>
+        <div class="quote-box">“Mantiene una postura crítica frente al control de variables y evita sobreinterpretar resultados más allá de lo que los datos sostienen.”</div>
+        <p><strong>Aprendizaje:</strong> Sostener la cautela inferencial como principio rector para la futura investigación clínica conductual.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Portafolio Digital de Investigación • Psicología Clínica Conductual • Basado en el Modelo LART (Rivas Tovar, 2011)
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
